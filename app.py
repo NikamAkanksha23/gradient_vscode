@@ -1,11 +1,16 @@
 import os
 import pickle
+import sys
 
 import numpy as np
 import pandas as pd
+import sklearn._loss._loss
 from flask import Flask, render_template_string, request
 
 app = Flask(__name__)
+
+# model.pkl refers to a module called "_loss"; point that name at scikit-learn's copy.
+sys.modules["_loss"] = sklearn._loss._loss
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(BASE_DIR, "model.pkl"), "rb") as f:
