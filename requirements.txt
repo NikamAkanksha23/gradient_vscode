@@ -1,7 +1,7 @@
-pandas
-numpy
-kagglehub
-scikit-learn
-flask
+Flask
 gunicorn
+scikit-learn
+numpy
 scipy
+pandas
+joblib
